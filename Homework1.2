@@ -1,0 +1,163 @@
+// Base class - Animal
+class Animal {
+    private int age;
+    private String gender;
+
+    // Constructor
+    public Animal(int age, String gender) {
+        this.age = age;
+        this.gender = gender;
+    }
+
+    // Getters and setters for age and gender (optional, but good practice)
+    public int getAge() {
+        return age;
+    }
+
+    public void setAge(int age) {
+        this.age = age;
+    }
+
+    public String getGender() {
+        return gender;
+    }
+
+    public void setGender(String gender) {
+        this.gender = gender;
+    }
+
+    // Abstract methods (or could have a default implementation) - determine if mammal (this part is a bit unclear from the diagram if its supposed to be a check or a method)
+    public boolean isMammal() {
+        return false; // Default implementation for animals (can override in subclasses)
+    }
+
+    // Method for mating
+    public void mate() {
+        System.out.println("Animal is mating.");
+    }
+}
+
+// Duck class (inherits from Animal)
+class Duck extends Animal {
+    private String beakColor;
+
+    // Constructor
+    public Duck(int age, String gender) {
+        super(age, gender); // Call the parent class's constructor
+        this.beakColor = "yellow";
+    }
+
+    // Getter and Setter for beakColor
+    public String getBeakColor() {
+        return beakColor;
+    }
+
+    public void setBeakColor(String beakColor) {
+        this.beakColor = beakColor;
+    }
+
+    // swim method
+    public void swim() {
+        System.out.println("Duck is swimming.");
+    }
+
+    // quack method
+    public void quack() {
+        System.out.println("Duck says quack!");
+    }
+
+    @Override // Override the isMammal method
+    public boolean isMammal() {
+        return false;
+    }
+}
+
+// Fish class (inherits from Animal)
+class Fish extends Animal {
+    private int sizeInFt;
+    private boolean canEat;
+
+    // Constructor
+    public Fish(int age, String gender, int sizeInFt, boolean canEat) {
+        super(age, gender);
+        this.sizeInFt = sizeInFt;
+        this.canEat = canEat;
+    }
+
+    // Getters and setters
+    public int getSizeInFt() {
+        return sizeInFt;
+    }
+
+    public void setSizeInFt(int sizeInFt) {
+        this.sizeInFt = sizeInFt;
+    }
+
+    public boolean isCanEat() {
+        return canEat;
+    }
+
+    public void setCanEat(boolean canEat) {
+        this.canEat = canEat;
+    }
+
+    // swim method
+    public void swim() {
+        System.out.println("Fish is swimming.");
+    }
+
+    @Override // Override the isMammal method
+    public boolean isMammal() {
+        return false;
+    }
+}
+
+// Zebra class (inherits from Animal)
+class Zebra extends Animal {
+    private boolean isWild;
+
+    // Constructor
+    public Zebra(int age, String gender, boolean isWild) {
+        super(age, gender);
+        this.isWild = isWild;
+    }
+
+    // Getter and Setter
+    public boolean isWild() {
+        return isWild;
+    }
+
+    public void setWild(boolean wild) {
+        isWild = wild;
+    }
+
+    // run method
+    public void run() {
+        System.out.println("Zebra is running.");
+    }
+
+    @Override // Override the isMammal method
+    public boolean isMammal() {
+        return true;
+    }
+}
+
+// Example of how to use the classes
+public class Main {
+    public static void main(String[] args) {
+        Duck daffy = new Duck(2, "male");
+        daffy.swim();
+        daffy.quack();
+        System.out.println("Duck beak color: " + daffy.getBeakColor());
+        System.out.println("Is Duck a mammal? " + daffy.isMammal());
+
+        Fish nemo = new Fish(1, "female", 1, true);
+        nemo.swim();
+        System.out.println("Is the fish a mammal? " + nemo.isMammal());
+
+        Zebra marty = new Zebra(5, "male", true);
+        marty.run();
+        System.out.println("Is zebra wild? " + marty.isWild());
+        System.out.println("Is the Zebra a mammal? " + marty.isMammal());
+    }
+}
